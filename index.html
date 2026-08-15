@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azathioprine Safety & Monitoring Guide</title>
+<meta name="description" content="Clinical reference for azathioprine safety and monitoring">
+<style>
+:root{
+  --bg:#f5f7fa; --card:#fff; --ink:#17243a; --muted:#667286;
+  --orange:#12355b; --orange2:#eaf0f6; --line:#d7e0ea;
+  --amber:#9a6414; --amberbg:#fff5e3; --red:#a93636; --redbg:#fff0f0;
+  --blue:#173f6b; --bluebg:#edf3f9;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.app{max-width:1080px;margin:auto;min-height:100vh}
+header{background:var(--orange);color:#fff;padding:28px 28px 25px;border-radius:0 0 28px 28px}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-weight:800}
+.institution{font-size:13px;font-weight:700;line-height:1.45;margin:8px 0 14px;opacity:.96}
+h1{margin:6px 0 7px;font-size:34px;line-height:1.1}
+.subtitle{max-width:800px;margin:0;opacity:.94;font-size:15px;line-height:1.55}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.pill{padding:7px 11px;border-radius:999px;font-size:12px;font-weight:800}
+.pill.white{background:#fff;color:#12355b}.pill.glass{background:rgba(255,255,255,.18)}
+.nav{display:flex;gap:9px;overflow:auto;padding:18px 20px 10px;position:sticky;top:0;background:rgba(245,247,250,.96);backdrop-filter:blur(10px);z-index:20}
+.nav button{border:1px solid var(--line);background:#fff;padding:10px 14px;border-radius:999px;white-space:nowrap;cursor:pointer;font-weight:750;color:#31465f}
+.nav button.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+main{padding:12px 20px 40px}
+section{display:none;animation:fade .18s ease}
+section.active{display:block}
+@keyframes fade{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{grid-column:span 6;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 18px rgba(18,53,91,.06)}
+.card.full{grid-column:1/-1}
+.card h2,.card h3{margin:0 0 10px}.card h2{font-size:23px}.card h3{font-size:17px}
+p{line-height:1.58}.small{font-size:13px;color:var(--muted)}
+.badge{display:inline-block;font-size:11px;font-weight:850;padding:5px 9px;border-radius:999px;margin-bottom:10px;letter-spacing:.03em}
+.orange{background:var(--orange2);color:#12355b}.amber{background:var(--amberbg);color:var(--amber)}
+.red{background:var(--redbg);color:var(--red)}.blue{background:var(--bluebg);color:var(--blue)}
+ul,ol{margin:8px 0 0;padding-left:20px;line-height:1.65}
+.steps{display:grid;gap:11px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:#f8fafc;border:1px solid var(--line)}
+.num{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff;font-weight:850;flex:0 0 auto}
+.alert{padding:16px;border-radius:14px;margin-top:12px;border-left:5px solid}
+.alert.am{background:var(--amberbg);border-color:#d78022;color:#714216}
+.alert.rd{background:var(--redbg);border-color:#c94c4c;color:#772929}
+.alert.bl{background:var(--bluebg);border-color:#557a9f;color:#294866}
+.stoprule{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.stoprule:last-child{border-bottom:0}.icon{font-size:22px;line-height:1}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.timeline div{background:var(--orange2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.timeline strong{display:block;color:#12355b;margin-bottom:5px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#edf3f9;color:#173f6b}
+sup{font-size:.7em;color:#b65313;font-weight:800}
+footer{padding:0 20px 32px;color:var(--muted);font-size:12px;line-height:1.55}
+@media(max-width:760px){
+ h1{font-size:28px}.card{grid-column:1/-1}.timeline{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="kicker">Clinical Medication Reference</div>
+  <div class="institution">Divisi Neuroinfeksi-Imunologi<br>Departemen Neurologi FKUI</div>
+  <h1>Azathioprine Safety & Monitoring Guide</h1>
+  <p class="subtitle">Panduan ringkas untuk assessment sebelum terapi, monitoring laboratorium, farmakogenetik, interaksi obat, adverse effects, dan stop rules pada penggunaan azathioprine.</p>
+  <div class="meta">
+    <span class="pill white">For Healthcare Professionals</span>
+    <span class="pill glass">Version 1.0 • Updated August 2026</span>
+  </div>
+</header>
+
+<nav class="nav">
+  <button class="active" data-target="home">Home</button>
+  <button data-target="before">Sebelum Terapi</button>
+  <button data-target="pgx">TPMT / NUDT15</button>
+  <button data-target="monitor">Monitoring</button>
+  <button data-target="interaction">Interaksi</button>
+  <button data-target="adverse">Adverse Effects</button>
+  <button data-target="stop">Safety & Stop Rules</button>
+  <button data-target="refs">References</button>
+</nav>
+
+<main>
+<section id="home" class="active">
+  <div class="grid">
+    <div class="card full" style="padding:28px">
+      <span class="badge orange">CLINICAL REFERENCE</span>
+      <h2 style="font-size:28px">Azathioprine Safety & Monitoring Guide</h2>
+      <p style="font-size:16px;max-width:850px">Aplikasi ini berfokus pada keamanan penggunaan azathioprine pada penyakit imunologis. Dosis dan target terapi harus mengikuti indikasi serta guideline penyakit terkait; aplikasi ini tidak menggantikan prescribing information atau keputusan klinis individual.</p>
+      <div class="alert bl"><b>Fokus utama:</b> myelosuppression, hepatotoxicity, infeksi, farmakogenetik TPMT/NUDT15, interaksi xanthine-oxidase inhibitor, serta monitoring jangka panjang.</div>
+    </div>
+    <div class="card"><span class="badge orange">BEFORE START</span><h3>Baseline assessment</h3><p class="small">CBC/DPL + trombosit, fungsi hati, fungsi ginjal, status vaksinasi, risiko infeksi, dan pertimbangan TPMT/NUDT15.<sup>[1–4]</sup></p></div>
+    <div class="card"><span class="badge orange">EARLY THERAPY</span><h3>Monitoring lebih sering</h3><p class="small">CBC harus dipantau ketat pada fase awal karena myelosuppression dapat berat dan dapat muncul terlambat.<sup>[1]</sup></p></div>
+    <div class="card"><span class="badge orange">CRITICAL INTERACTION</span><h3>Allopurinol / febuxostat</h3><p class="small">Allopurinol meningkatkan paparan metabolit aktif; febuxostat tidak direkomendasikan bersama azathioprine.<sup>[1]</sup></p></div>
+    <div class="card"><span class="badge orange">LONG-TERM</span><h3>Infeksi & malignancy vigilance</h3><p class="small">Nilai infeksi, sitopenia, fungsi hati, dan risiko keganasan kulit/limfoproliferatif selama penggunaan jangka panjang.<sup>[1,4]</sup></p></div>
+  </div>
+</section>
+
+<section id="before">
+  <div class="grid">
+    <div class="card full">
+      <span class="badge orange">PRE-TREATMENT</span>
+      <h2>Sebelum memulai azathioprine</h2>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div><b>CBC/DPL lengkap + trombosit</b><br><span class="small">Diperlukan untuk baseline sebelum terapi dan sebagai pembanding selama monitoring hematologi.<sup>[1]</sup></span></div></div>
+        <div class="step"><div class="num">2</div><div><b>Fungsi hati</b><br><span class="small">Periksa ALT/AST dan parameter fungsi hati yang relevan. Azathioprine dapat menyebabkan hepatotoxicity sehingga pemeriksaan serial diperlukan.<sup>[1,4]</sup></span></div></div>
+        <div class="step"><div class="num">3</div><div><b>Fungsi ginjal</b><br><span class="small">Dokumentasikan kreatinin/eGFR; gangguan ginjal dan komorbid dapat memengaruhi tolerabilitas dan intensitas monitoring.<sup>[4]</sup></span></div></div>
+        <div class="step"><div class="num">4</div><div><b>TPMT / NUDT15 — bila tersedia untuk pre-emptive pharmacogenetic guidance</b><br><span class="small">CPIC memberikan rekomendasi dosis awal berdasarkan genotype TPMT dan NUDT15. Prescribing information AS tidak mewajibkan tes pre-treatment untuk semua pasien; label secara spesifik menyarankan mempertimbangkan TPMT/NUDT15 testing pada severe myelosuppression. Testing tidak menggantikan CBC monitoring.<sup>[1–3]</sup></span></div></div>
+        <div class="step"><div class="num">5</div><div><b>Risiko infeksi dan vaksinasi</b><br><span class="small">Tinjau infeksi aktif, riwayat infeksi berulang, status vaksinasi, dan lakukan skrining infeksi kronik sesuai faktor risiko serta kebijakan setempat.<sup>[4]</sup></span></div></div>
+        <div class="step"><div class="num">6</div><div><b>Review obat yang digunakan</b><br><span class="small">Secara khusus cari allopurinol, febuxostat, obat myelosuppressive lain, dan obat yang berpotensi meningkatkan toksisitas.<sup>[1]</sup></span></div></div>
+        <div class="step"><div class="num">7</div><div><b>Kehamilan, menyusui, dan rencana reproduksi</b><br><span class="small">Diskusikan risiko–manfaat berdasarkan penyakit dasar, dosis, terapi kombinasi, dan guideline spesifik penyakit. Jangan menghentikan terapi secara otomatis tanpa evaluasi klinis.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pgx">
+  <div class="grid">
+    <div class="card full">
+      <span class="badge blue">PHARMACOGENETICS</span>
+      <h2>TPMT & NUDT15</h2>
+      <p>Varian <b>TPMT</b> dan <b>NUDT15</b> dengan fungsi menurun meningkatkan risiko leukopenia, neutropenia, dan myelosuppression berat pada dosis thiopurine standar. Rekomendasi phenotype dan dosing mengikuti CPIC 2025 Update beserta correction resminya tahun 2026.<sup>[2,3]</sup></p>
+      <div class="alert rd"><b>Penting:</b> hasil TPMT/NUDT15 tidak menggantikan CBC monitoring. Pasien tanpa varian risiko yang teridentifikasi tetap memerlukan monitoring hematologi.<sup>[1,2]</sup></div>
+    </div>
+
+    <div class="card">
+      <span class="badge orange">NORMAL METABOLIZER</span>
+      <h3>TPMT & NUDT15 normal</h3>
+      <p class="small">CPIC 2025 update: dosis awal standar dapat digunakan untuk kondisi nonmalignan, kemudian dosis disesuaikan menurut respons klinis dan guideline penyakit.<sup>[2]</sup></p>
+    </div>
+
+    <div class="card">
+      <span class="badge amber">INTERMEDIATE METABOLIZER</span>
+      <h3>Satu gen intermediate</h3>
+      <p class="small">Bila dosis standar yang direncanakan ≥2 mg/kg/hari, CPIC merekomendasikan mempertimbangkan dosis awal sekitar <b>30–80% dosis standar</b>, kemudian titrasi berdasarkan myelosuppression dan kebutuhan klinis.<sup>[2]</sup></p>
+    </div>
+
+    <div class="card">
+      <span class="badge red">POOR METABOLIZER</span>
+      <h3>TPMT dan/atau NUDT15 poor metabolizer</h3>
+      <p class="small">Risiko myelosuppression sangat tinggi dan dapat fatal. Untuk penyakit nonmalignan, CPIC merekomendasikan mempertimbangkan <b>alternatif non-thiopurine immunosuppressant</b>.<sup>[2]</sup></p>
+    </div>
+
+    <div class="card">
+      <span class="badge amber">COMPOUND INTERMEDIATE</span>
+      <h3>TPMT + NUDT15 intermediate</h3>
+      <p class="small">Risiko toksisitas lebih tinggi dibanding single intermediate metabolizer. Untuk kondisi nonmalignan, CPIC 2025 Update merekomendasikan dosis awal sekitar <b>20–50% dosis standar</b> bila dosis awal normal ≥2 mg/kg/hari, kemudian titrasi berdasarkan myelosuppression dan kebutuhan klinis.<sup>[2,3]</sup></p>
+    </div>
+
+    <div class="card full">
+      <div class="alert am"><b>Bila TPMT/NUDT15 tidak tersedia:</b> terapi tidak boleh dianggap aman hanya karena tes tidak dilakukan. Mulai dan titrasi sesuai guideline penyakit dengan CBC monitoring ketat, serta investigasi farmakogenetik bila terjadi myelosuppression berat atau tidak proporsional.</div>
+    </div>
+  </div>
+</section>
+
+<section id="monitor">
+  <div class="grid">
+    <div class="card full">
+      <span class="badge orange">LABORATORY MONITORING</span>
+      <h2>Monitoring selama terapi</h2>
+      <p class="small">Jadwal di bawah memisahkan prescribing information AS yang sangat ketat untuk CBC dari praktik specialty monitoring yang menggunakan interval berbeda setelah stabil. Pilih protokol yang sesuai dengan indikasi dan kebijakan institusi.</p>
+    </div>
+
+    <div class="card full">
+      <span class="badge blue">CBC — FDA / DAILYMED</span>
+      <h3>Jadwal CBC + trombosit pada prescribing information</h3>
+      <div class="timeline">
+        <div><strong>Bulan 1</strong>Setiap minggu</div>
+        <div><strong>Bulan 2–3</strong>2× per bulan</div>
+        <div><strong>Setelah itu</strong>Setiap bulan</div>
+        <div><strong>Perubahan terapi</strong>Lebih sering bila dosis/terapi berubah</div>
+      </div>
+      <div class="alert bl">Myelosuppression dapat terlambat; penurunan leukosit yang cepat atau persisten memerlukan evaluasi dosis atau penghentian sementara.<sup>[1]</sup></div>
+    </div>
+
+    <div class="card">
+      <span class="badge orange">ONGOING</span>
+      <h3>Setelah stabil</h3>
+      <p class="small">Sebagai <b>practical monitoring guidance</b>, NHS Specialist Pharmacy Service menggunakan monitoring sekitar setiap <b>3 bulan</b> untuk CBC, ALT/AST/LFT, albumin, dan fungsi ginjal pada terapi stabil, dengan monitoring lebih sering pada pasien berisiko tinggi. SPS menyatakan entry ini sedang diperbarui agar selaras dengan BSR guideline November 2025.<sup>[4]</sup></p>
+    </div>
+
+    <div class="card">
+      <span class="badge orange">TRENDS MATTER</span>
+      <h3>Jangan hanya melihat cut-off</h3>
+      <p class="small">Penurunan progresif WBC/neutrofil atau peningkatan transaminase dapat menunjukkan toksisitas meskipun nilai absolut masih berada dalam rentang laboratorium.<sup>[4]</sup></p>
+    </div>
+
+    <div class="card">
+      <span class="badge amber">LIVER</span>
+      <h3>Fungsi hati</h3>
+      <p class="small">Lakukan pengukuran transaminase secara periodik; bila dicurigai hepatic veno-occlusive disease atau hepatotoxicity berat, azathioprine harus dihentikan dan dievaluasi segera.<sup>[1]</sup></p>
+    </div>
+
+    <div class="card">
+      <span class="badge amber">RENAL</span>
+      <h3>Fungsi ginjal</h3>
+      <p class="small">Monitor kreatinin/eGFR, khususnya pada pasien dengan gangguan ginjal, usia lanjut, komorbid, atau terapi kombinasi yang meningkatkan risiko toksisitas.<sup>[4]</sup></p>
+    </div>
+
+    <div class="card">
+      <span class="badge blue">CLINICAL</span>
+      <h3>Monitoring klinis</h3>
+      <ul>
+        <li>Demam atau infeksi baru</li>
+        <li>Ulkus mulut atau nyeri tenggorok</li>
+        <li>Memar/perdarahan tanpa sebab jelas</li>
+        <li>Ikterus atau urin gelap</li>
+        <li>Mual-muntah berat / nyeri abdomen</li>
+        <li>Rash atau reaksi hipersensitivitas</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="badge blue">LONG-TERM</span>
+      <h3>Penggunaan jangka panjang</h3>
+      <ul>
+        <li>Review risiko infeksi dan terapi kombinasi</li>
+        <li>Evaluasi kulit secara periodik dan edukasi proteksi sinar UV</li>
+        <li>Pertimbangkan skrining kanker serviks sesuai program nasional/risiko</li>
+        <li>Gunakan dosis efektif terendah yang sesuai untuk indikasi</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="interaction">
+  <div class="grid">
+    <div class="card full">
+      <span class="badge red">CRITICAL DRUG INTERACTIONS</span>
+      <h2>Interaksi yang harus diperiksa</h2>
+    </div>
+
+    <div class="card">
+      <span class="badge red">ALLOPURINOL</span>
+      <h3>Xanthine oxidase inhibition</h3>
+      <p>Allopurinol menghambat salah satu jalur inaktivasi azathioprine dan dapat meningkatkan toksisitas. Prescribing information menyarankan dosis azathioprine sekitar <b>1/3–1/4 dosis biasa</b> bila digunakan bersama allopurinol, dengan monitoring sangat ketat.<sup>[1]</sup></p>
+    </div>
+
+    <div class="card">
+      <span class="badge red">FEBUXOSTAT</span>
+      <h3>Hindari kombinasi</h3>
+      <p>Penggunaan azathioprine bersama <b>febuxostat tidak direkomendasikan</b> karena risiko peningkatan paparan metabolit thiopurine dan toksisitas berat.<sup>[1]</sup></p>
+    </div>
+
+    <div class="card">
+      <span class="badge amber">OTHER MYELOSUPPRESSANTS</span>
+      <h3>Efek hematologi aditif</h3>
+      <p class="small">Obat lain yang menekan sumsum tulang dapat meningkatkan risiko sitopenia. Review seluruh obat pasien saat baseline dan setiap terjadi perubahan CBC yang tidak dapat dijelaskan.</p>
+    </div>
+
+    <div class="card">
+      <span class="badge amber">VACCINES</span>
+      <h3>Vaksin hidup</h3>
+      <p class="small">Vaksin hidup umumnya dihindari pada pasien dengan tingkat imunosupresi klinis bermakna. Penilaian harus mempertimbangkan dosis azathioprine, terapi kombinasi, jenis vaksin, dan guideline imunisasi lokal.<sup>[4]</sup></p>
+    </div>
+
+    <div class="card full">
+      <div class="alert rd"><b>Rule sederhana:</b> sebelum meresepkan allopurinol atau febuxostat pada pasien azathioprine—atau sebelum memulai azathioprine pada pasien yang sudah menggunakan obat tersebut—lakukan medication review dan penyesuaian terapi terlebih dahulu.</div>
+    </div>
+  </div>
+</section>
+
+<section id="adverse">
+  <div class="grid">
+    <div class="card">
+      <span class="badge red">HEMATOLOGIC</span>
+      <h3>Myelosuppression</h3>
+      <ul><li>Leukopenia / neutropenia</li><li>Thrombocytopenia</li><li>Anemia</li><li>Pancytopenia berat</li></ul>
+      <p class="small">Risiko meningkat pada TPMT/NUDT15 reduced-function phenotypes dan interaksi obat tertentu.<sup>[1,2]</sup></p>
+    </div>
+
+    <div class="card">
+      <span class="badge amber">HEPATIC</span>
+      <h3>Hepatotoxicity</h3>
+      <ul><li>Peningkatan transaminase</li><li>Cholestatic injury</li><li>Rare hepatic veno-occlusive disease</li></ul>
+    </div>
+
+    <div class="card">
+      <span class="badge amber">GI / PANCREAS</span>
+      <h3>Gastrointestinal</h3>
+      <ul><li>Mual dan muntah</li><li>Diare</li><li>Nyeri abdomen</li><li>Pancreatitis pada sebagian pasien</li></ul>
+    </div>
+
+    <div class="card">
+      <span class="badge red">INFECTION</span>
+      <h3>Infeksi</h3>
+      <p class="small">Imunosupresi meningkatkan kerentanan terhadap infeksi, terutama pada terapi kombinasi atau adanya leukopenia. Demam atau infeksi berat memerlukan evaluasi segera.</p>
+    </div>
+
+    <div class="card">
+      <span class="badge red">HYPERSENSITIVITY</span>
+      <h3>Reaksi hipersensitivitas</h3>
+      <p class="small">Dapat berupa demam, rash, malaise, arthralgia, hipotensi, atau keterlibatan organ. Bila dicurigai reaksi sistemik berat, hentikan obat dan evaluasi segera.</p>
+    </div>
+
+    <div class="card">
+      <span class="badge blue">MALIGNANCY</span>
+      <h3>Risiko jangka panjang</h3>
+      <p class="small">Azathioprine sebagai immunosuppressant dikaitkan dengan peningkatan risiko malignancy tertentu, termasuk lymphoma dan kanker kulit. Edukasi proteksi UV dan surveillance yang sesuai penting pada terapi jangka panjang.<sup>[1]</sup></p>
+    </div>
+  </div>
+</section>
+
+<section id="stop">
+  <div class="grid">
+    <div class="card full">
+      <span class="badge red">SAFETY & STOP RULES</span>
+      <h2>Kapan terapi perlu ditahan atau dihentikan dan dievaluasi segera</h2>
+
+      <div class="stoprule"><div class="icon">🛑</div><div><b>Myelosuppression berat atau progresif</b><br><span class="small">Rapid fall atau persistent low leukocyte count, neutropenia berat, thrombocytopenia, pancytopenia, atau CBC abnormal yang tidak membaik setelah reduksi dosis memerlukan penghentian sementara/awal dan evaluasi penyebab, termasuk TPMT/NUDT15 dan interaksi obat.<sup>[1]</sup></span></div></div>
+
+      <div class="stoprule"><div class="icon">🦠</div><div><b>Infeksi serius</b><br><span class="small">Tahan terapi dan evaluasi pada infeksi berat atau sistemik; keputusan restart berdasarkan resolusi infeksi, status hematologi, dan kebutuhan imunosupresi.</span></div></div>
+
+      <div class="stoprule"><div class="icon">🟡</div><div><b>Hepatotoxicity bermakna</b><br><span class="small">Kenaikan enzim hati yang signifikan, ikterus, atau kecurigaan hepatic veno-occlusive disease memerlukan penghentian dan evaluasi segera.<sup>[1]</sup></span></div></div>
+
+      <div class="stoprule"><div class="icon">⚠️</div><div><b>Reaksi hipersensitivitas sistemik</b><br><span class="small">Demam tinggi, rash luas, hipotensi, atau keterlibatan organ setelah azathioprine memerlukan penghentian dan penilaian medis segera.</span></div></div>
+
+      <div class="stoprule"><div class="icon">⚕️</div><div><b>Pancreatitis yang dicurigai</b><br><span class="small">Nyeri abdomen berat dengan temuan klinis/laboratorium yang mendukung memerlukan penghentian azathioprine dan evaluasi.</span></div></div>
+
+      <div class="stoprule"><div class="icon">💊</div><div><b>Interaksi xanthine oxidase inhibitor yang tidak terencana</b><br><span class="small">Jangan melanjutkan kombinasi azathioprine dengan allopurinol/febuxostat tanpa review segera dan penyesuaian terapi yang sesuai.<sup>[1]</sup></span></div></div>
+
+      <div class="alert am"><b>Cut-off laboratorium:</b> tidak ada satu angka universal untuk seluruh indikasi. Beberapa specialty protocols menggunakan threshold tertentu untuk withholding therapy, tetapi keputusan harus mempertimbangkan tren CBC/LFT, baseline pasien, indikasi, dan protokol lokal.<sup>[4]</sup></div>
+    </div>
+  </div>
+</section>
+
+<section id="refs">
+  <div class="grid">
+    <div class="card full">
+      <span class="badge orange">REFERENCES</span>
+      <h2>Daftar Referensi Terverifikasi</h2>
+      <p class="small">Prescribing information digunakan sebagai sumber utama safety dan laboratory monitoring. CPIC digunakan untuk pharmacogenetic dosing. SPS digunakan sebagai practical monitoring guidance.</p>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div><b>U.S. National Library of Medicine. DailyMed — Azathioprine Tablets, Full Prescribing Information.</b><br><span class="small">Acuan untuk CBC monitoring, cytopenias, TPMT/NUDT15 warning, hepatotoxicity, malignancy, serta interaksi allopurinol, febuxostat, ACE inhibitor, warfarin, ribavirin, dan obat yang memengaruhi myelopoiesis. Accessed August 2026.</span></div></div>
+
+        <div class="step"><div class="num">2</div><div><b>Maillard M, Schwab M, Whirl-Carrillo M, et al.</b> Clinical Pharmacogenetics Implementation Consortium (CPIC) Guideline for Thiopurine Dosing Based on TPMT and NUDT15 Genotypes: 2025 Update. <i>Clin Pharmacol Ther.</i> 2026;119(4):916–927. doi:10.1002/cpt.70209.<br><span class="small">Acuan utama untuk penyesuaian dosis thiopurine berdasarkan TPMT dan NUDT15.</span></div></div>
+
+        <div class="step"><div class="num">3</div><div><b>Correction to the CPIC Guideline for Thiopurine Dosing Based on TPMT and NUDT15 Genotypes: 2025 Update.</b> <i>Clin Pharmacol Ther.</i> 2026;119:1671–1672. doi:10.1002/cpt.70298.<br><span class="small">Correction resmi terhadap Table 1 mengenai assignment phenotype TPMT/NUDT15; digunakan bersama guideline CPIC 2025 Update.</span></div></div>
+
+        <div class="step"><div class="num">4</div><div><b>NHS Specialist Pharmacy Service.</b> Azathioprine Monitoring. Last updated 7 January 2026.<br><span class="small">Practical monitoring guidance untuk baseline assessment, ongoing CBC/LFT/renal monitoring, trend interpretation, vaccination considerations, dan tindakan pada hasil abnormal. SPS mencatat bahwa entry ini sedang diperbarui untuk diselaraskan dengan BSR guideline November 2025.</span></div></div>
+      </div>
+      <div class="alert bl"><b>Hierarchy of evidence:</b> untuk safety dan laboratory monitoring gunakan prescribing information sebagai acuan utama; untuk TPMT/NUDT15 gunakan CPIC 2025 Update + correction; interval practical long-term monitoring perlu disesuaikan dengan indikasi, guideline specialty, dan protokol institusi.</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <b>Divisi Neuroinfeksi-Imunologi • Departemen Neurologi FKUI</b><br>
+  <b>For Healthcare Professionals.</b> Azathioprine Safety & Monitoring Guide • Version 1.0 • Updated August 2026.<br>
+  Clinical reference ini tidak menggantikan prescribing information, guideline penyakit, protokol institusi, atau penilaian klinis individual.
+</footer>
+</div>
+
+<script>
+const buttons=[...document.querySelectorAll('.nav button')];
+const sections=[...document.querySelectorAll('main section')];
+buttons.forEach(btn=>btn.addEventListener('click',()=>{
+  buttons.forEach(b=>b.classList.remove('active'));
+  sections.forEach(s=>s.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(btn.dataset.target).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+</script>
+</body>
+</html>
